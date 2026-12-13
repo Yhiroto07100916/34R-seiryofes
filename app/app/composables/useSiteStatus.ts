@@ -48,12 +48,8 @@ export async function refreshSiteStatus(
     return statusState.value
   }
 
-  const config = useRuntimeConfig()
-  const apiBaseUrl = String(config.public.apiBaseUrl).replace(/\/$/, "")
-  const status = await $fetch<SiteStatus>(`${apiBaseUrl}/api/site-status`, {
-    credentials: "include",
-    headers: import.meta.server ? useRequestHeaders(["cookie"]) : undefined,
-  })
+  const { apiFetch } = useApi()
+  const status = await apiFetch<SiteStatus>("/api/site-status")
 
   statusState.value = status
   refreshedAt.value = Date.now()
