@@ -284,7 +284,8 @@ function getCorsHeaders(request: Request): Headers {
     origin === "http://localhost:3001" ||
     origin === "http://127.0.0.1:3001" ||
     origin === "https://34r-seiryofes.pages.dev" ||
-    origin === "https://production.34r-seiryofes.pages.dev"
+    origin === "https://production.34r-seiryofes.pages.dev" ||
+    origin === "https://34r.38r-seiryofes.com"
 
   if (isAllowedOrigin) {
     headers.set("Access-Control-Allow-Origin", origin)

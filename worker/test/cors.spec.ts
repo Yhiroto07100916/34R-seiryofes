@@ -2,6 +2,19 @@ import { describe, expect, it } from "vitest"
 import { withCors } from "../src/index"
 
 describe("CORS response headers", () => {
+  it("allows the custom 34R frontend origin with credentialed requests", () => {
+    const request = new Request(
+      "https://34r-api.38r-seiryofes.com/api/auth/login",
+      { headers: { Origin: "https://34r.38r-seiryofes.com" } },
+    )
+    const response = withCors(request, new Response(JSON.stringify({ success: true })))
+
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe(
+      "https://34r.38r-seiryofes.com",
+    )
+    expect(response.headers.get("Access-Control-Allow-Credentials")).toBe("true")
+  })
+
   it("preserves session cleanup and host-only session cookies for the 34R site", () => {
     const headers = new Headers()
 

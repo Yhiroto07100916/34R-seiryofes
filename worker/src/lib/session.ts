@@ -48,7 +48,13 @@ export function getSessionId(request: Request): string | null {
   return parseCookies(request)[SESSION_COOKIE_NAME] ?? null
 }
 
-export function getSessionCookieDomain(_request: Request): string | undefined {
+export function getSessionCookieDomain(request: Request): string | undefined {
+  const hostname = new URL(request.url).hostname.toLowerCase()
+
+  if (hostname === "34r-api.38r-seiryofes.com") {
+    return ".38r-seiryofes.com"
+  }
+
   return undefined
 }
 

@@ -39,7 +39,16 @@ describe("Malformed session cookie handling", () => {
 });
 
 describe("Session cookie domain", () => {
-  it("uses host-only cookies for the 34R Worker API", () => {
+  it("shares production cookies with the 34R frontend subdomain", () => {
+    const request = new Request("https://34r-api.38r-seiryofes.com/api/auth/login")
+    const domain = getSessionCookieDomain(request)
+
+    expect(domain).toBe(".38r-seiryofes.com")
+    expect(createSessionCookie("session-token", true, domain)).toContain("Domain=.38r-seiryofes.com")
+    expect(createExpiredSessionCookie(true, domain)).toContain("Domain=.38r-seiryofes.com")
+  })
+
+  it("uses host-only cookies for the 34R Worker default hostname", () => {
     const request = new Request("https://34r-seiryofes.seiryofes-2027.workers.dev/api/auth/login");
     const domain = getSessionCookieDomain(request);
 
