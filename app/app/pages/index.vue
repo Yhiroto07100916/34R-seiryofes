@@ -12,12 +12,13 @@
         class="mb-5"
       />
       <p class="home-event">
-        {{ siteStatus ? `${siteStatus.event_year}年度 ${siteStatus.event_name}` : "38R 星陵祭準備" }}
+        {{ siteStatus ? `${siteStatus.event_year}年度 ${siteStatus.event_name}` : "34R 星陵祭準備" }}
       </p>
-      <h1>{{ siteStatus?.site_name || "38R 星陵祭準備サイト" }}</h1>
+      <h1>{{ siteStatus?.site_name || "34R 星陵祭準備サイト" }}</h1>
       <p class="home-description">
-        {{ siteStatus?.site_description || "38Rの星陵祭準備を管理するサイトです。" }}
+        {{ siteStatus?.site_description || "34Rの星陵祭準備を管理するサイトです。" }}
       </p>
+      <p>うお</p>
     </main>
 
 </template>
@@ -74,7 +75,7 @@ const todaySchedule = [
   {
     time: '16:00',
     title: 'クラスミーティング',
-    place: '38R',
+    place: '34R',
   },
   {
     time: '17:00',
@@ -123,7 +124,7 @@ const news = [
   {
     date: '09.30',
     tag: 'INFO',
-    title: '38R星陵祭準備サイトがスタートしました',
+    title: '34R星陵祭準備サイトがスタートしました',
   },
   {
     date: '09.29',
@@ -132,7 +133,7 @@ const news = [
   },
   {
     date: '09.25',
-    tag: '38R',
+    tag: '34R',
     title: '今年の星陵祭に向けて動き始めています',
   },
 ]
@@ -150,7 +151,7 @@ const activities = [
   },
   {
     icon: '💬',
-    title: '38Rの活動',
+    title: '34Rの活動',
     description: 'みんなの活動を記録していきます',
   },
 ]
@@ -165,7 +166,7 @@ const menuItems = [
   {
     icon: '📅',
     title: 'カレンダー',
-    description: '38Rの予定を見る',
+    description: '34Rの予定を見る',
     to: '/calendar',
   },
   {
@@ -250,7 +251,7 @@ const menuItems = [
 }
 
 .hero::after {
-  content: '38R';
+  content: '34R';
   position: absolute;
   right: -4vw;
   bottom: -6vw;
