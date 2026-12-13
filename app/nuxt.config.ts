@@ -11,7 +11,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: '38R 星陵祭準備サイト',
+      title: '34R 星陵祭準備サイト',
       meta: [
         {
           name: 'theme-color',
@@ -23,7 +23,7 @@ export default defineNuxtConfig({
         },
         {
           name: 'apple-mobile-web-app-title',
-          content: '38R準備',
+          content: '34R準備',
         },
       ],
       link: [
@@ -55,9 +55,9 @@ export default defineNuxtConfig({
     manifestFilename: 'manifest.webmanifest',
     manifest: {
       id: '/',
-      name: '38R 星陵祭準備サイト',
-      short_name: '38R準備',
-      description: '38Rの星陵祭準備を円滑に進めるためのサイト',
+      name: '34R 星陵祭準備サイト',
+      short_name: '34R準備',
+      description: '34Rの星陵祭準備を円滑に進めるためのサイト',
       lang: 'ja',
       start_url: '/',
       scope: '/',
