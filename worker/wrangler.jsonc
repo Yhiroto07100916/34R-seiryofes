@@ -1,4 +1,3 @@
-
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "34r-seiryofes",
@@ -35,5 +34,24 @@
   ],
   "ai": {
     "binding": "AI"
+  },
+  "previews": {
+    "ai": {
+      "binding": "AI"
+    },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "34r-festival-db-preview",
+        "database_id": "2dc3bcc3-c12a-4deb-876e-7d67709a010f",
+        "migrations_dir": "../migrations"
+      }
+    ],
+    "r2_buckets": [
+      {
+        "binding": "FILES_BUCKET",
+        "bucket_name": "34r-files-preview"
+      }
+    ]
   }
 }
