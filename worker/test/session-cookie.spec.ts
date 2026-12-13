@@ -38,19 +38,14 @@ describe("Malformed session cookie handling", () => {
   });
 });
 
-
 describe("Session cookie domain", () => {
-  it("shares production API session cookies with the frontend subdomain", () => {
-    const request = new Request("https://api.38r-seiryofes.com/api/auth/login");
+  it("uses host-only cookies for the 34R Worker API", () => {
+    const request = new Request("https://34r-seiryofes.seiryofes-2027.workers.dev/api/auth/login");
     const domain = getSessionCookieDomain(request);
 
-    expect(domain).toBe(".38r-seiryofes.com");
-    expect(createSessionCookie("session-token", true, domain)).toContain(
-      "Domain=.38r-seiryofes.com",
-    );
-    expect(createExpiredSessionCookie(true, domain)).toContain(
-      "Domain=.38r-seiryofes.com",
-    );
+    expect(domain).toBeUndefined();
+    expect(createSessionCookie("session-token", true, domain)).not.toContain("Domain=");
+    expect(createExpiredSessionCookie(true, domain)).not.toContain("Domain=");
   });
 
   it("does not widen the cookie domain for preview or local environments", () => {
@@ -66,44 +61,34 @@ describe("Session cookie domain", () => {
     ).toBeUndefined();
     expect(
       getSessionCookieDomain(
-        new Request("https://api.38r-seiryofes.com.attacker.example/api/auth/login"),
+        new Request("https://34r-seiryofes.seiryofes-2027.workers.dev.attacker.example/api/auth/login"),
       ),
     ).toBeUndefined();
-    expect(
-      createSessionCookie("local-token", true),
-    ).not.toContain("Domain=");
+    expect(createSessionCookie("local-token", true)).not.toContain("Domain=");
   });
 
-  it("sends legacy-cookie cleanup and the new session cookie as separate headers", () => {
-    const headers = createLoginSessionHeaders(
-      "session-token",
-      true,
-      ".38r-seiryofes.com",
-    );
+  it("sends legacy-cookie cleanup and the new host-only session cookie as separate headers", () => {
+    const headers = createLoginSessionHeaders("session-token", true);
     const cookies = headers.getAll("Set-Cookie");
 
     expect(cookies).toHaveLength(2);
     expect(cookies[0]).toContain("Max-Age=0");
     expect(cookies[0]).not.toContain("Domain=");
     expect(cookies[1]).toContain("session_id=session-token");
-    expect(cookies[1]).toContain("Domain=.38r-seiryofes.com");
+    expect(cookies[1]).not.toContain("Domain=");
     expect(cookies[1]).toContain("HttpOnly");
     expect(cookies[1]).toContain("Secure");
     expect(cookies[1]).toContain("SameSite=Lax");
   });
 
-  it("expires both legacy and shared-domain cookies on logout", () => {
-    const headers = createLogoutSessionHeaders(
-      true,
-      ".38r-seiryofes.com",
-    );
+  it("expires both legacy and host-only cookies on logout", () => {
+    const headers = createLogoutSessionHeaders(true);
     const cookies = headers.getAll("Set-Cookie");
 
     expect(cookies).toHaveLength(2);
     expect(cookies[0]).toContain("Max-Age=0");
     expect(cookies[0]).not.toContain("Domain=");
     expect(cookies[1]).toContain("Max-Age=0");
-    expect(cookies[1]).toContain("Domain=.38r-seiryofes.com");
+    expect(cookies[1]).not.toContain("Domain=");
   });
-
 });

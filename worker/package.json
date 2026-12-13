@@ -9,7 +9,7 @@
     "start": "wrangler dev --config wrangler.local.jsonc",
     "test": "vitest run --pool=forks --maxWorkers=1",
     "cf-typegen": "wrangler types",
-    "db:migrate:local": "wrangler d1 migrations apply 38r-festival-db --local --config wrangler.local.jsonc"
+    "db:migrate:local": "wrangler d1 migrations apply 34r-festival-db-preview --local --config wrangler.local.jsonc"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.0.0",

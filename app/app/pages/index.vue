@@ -18,7 +18,7 @@
       <p class="home-description">
         {{ siteStatus?.site_description || "34Rの星陵祭準備を管理するサイトです。" }}
       </p>
-      <p>うお</p>
+      <p>うおおお</p>
     </main>
 
 </template>

@@ -5,14 +5,14 @@ self.addEventListener('push', (event) => {
     payload = event.data ? event.data.json() : {}
   } catch {
     payload = {
-      title: '38Rサイト',
+      title: '34Rサイト',
       body: '新しいお知らせがあります。',
     }
   }
 
   const title = typeof payload.title === 'string'
     ? payload.title
-    : '38Rサイト'
+    : '34Rサイト'
 
   const options = {
     body: typeof payload.body === 'string' ? payload.body : '',
@@ -56,10 +56,21 @@ self.addEventListener('notificationclick', (event) => {
     if (typeof rawNotificationReadUrl === 'string') {
       try {
         const candidate = new URL(rawNotificationReadUrl)
-        const allowedOrigin = candidate.origin === self.location.origin ||
-          candidate.origin === 'https://api.38r-seiryofes.com' ||
-          (candidate.hostname === 'localhost' && self.location.hostname === 'localhost')
-        if (allowedOrigin && candidate.protocol !== 'javascript:') {
+        const isLocalApi =
+          candidate.hostname === 'localhost' &&
+          self.location.hostname === 'localhost'
+        const is34RWorkerApi =
+          candidate.protocol === 'https:' &&
+          !candidate.username &&
+          !candidate.password &&
+          (candidate.hostname === '34r-seiryofes.seiryofes-2027.workers.dev' ||
+            candidate.hostname === 'develop-34r-seiryofes.seiryofes-2027.workers.dev' ||
+            candidate.hostname.endsWith('.34r-seiryofes.seiryofes-2027.workers.dev'))
+        const allowedOrigin =
+          candidate.origin === self.location.origin ||
+          isLocalApi ||
+          is34RWorkerApi
+        if (allowedOrigin) {
           notificationReadUrl = candidate
         }
       } catch {

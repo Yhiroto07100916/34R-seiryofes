@@ -3,6 +3,7 @@ name: Worker tests
 on:
   push:
     branches:
+      - develop
       - feature/notification-center
       - feature/ai-search
       - fix/unify-news-push-renotification
@@ -34,6 +35,7 @@ jobs:
       - name: Run Worker tests
         run: npm test
         working-directory: worker
+
   app-build:
     runs-on: ubuntu-latest
     steps:
@@ -55,4 +57,4 @@ jobs:
         run: npm run build
         working-directory: app
         env:
-          NUXT_PUBLIC_API_BASE_URL: https://api.38r-seiryofes.com
+          NUXT_PUBLIC_API_BASE_URL: https://34r-seiryofes.seiryofes-2027.workers.dev

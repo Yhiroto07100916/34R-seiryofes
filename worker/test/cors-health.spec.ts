@@ -1,7 +1,7 @@
 import { SELF } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 
-const allowedOrigin = "https://38r-seiryofes.com";
+const allowedOrigin = "https://34r-seiryofes.pages.dev";
 const untrustedOrigin = "https://attacker.example";
 
 describe("CORS and health endpoint security baseline", () => {
@@ -14,7 +14,7 @@ describe("CORS and health endpoint security baseline", () => {
     expect(response.headers.get("content-type")).toContain("application/json");
     expect(await response.json()).toEqual({
       status: "ok",
-      service: "38r-seiryofes",
+      service: "34r-seiryofes",
     });
     expect(response.headers.get("access-control-allow-origin")).toBe(allowedOrigin);
     expect(response.headers.get("access-control-allow-credentials")).toBe("true");
