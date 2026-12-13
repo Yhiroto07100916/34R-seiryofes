@@ -35,29 +35,41 @@
   "ai": {
     "binding": "AI"
   },
+  "ai_search_namespaces": [
+    {
+      "binding": "AI_SEARCH",
+      "namespace": "34r-default"
+    }
+  ],
   "previews": {
-  "ai": {
-    "binding": "AI"
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "34r-festival-db-preview",
-      "database_id": "2dc3bcc3-c12a-4deb-876e-7d67709a010f",
-      "migrations_dir": "../migrations"
+    "ai": {
+      "binding": "AI"
+    },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "34r-festival-db-preview",
+        "database_id": "2dc3bcc3-c12a-4deb-876e-7d67709a010f",
+        "migrations_dir": "../migrations"
+      }
+    ],
+    "r2_buckets": [
+      {
+        "binding": "FILES_BUCKET",
+        "bucket_name": "34r-files-preview"
+      }
+    ],
+    "ai_search_namespaces": [
+      {
+        "binding": "AI_SEARCH",
+        "namespace": "34r-preview"
+      }
+    ],
+    "vars": {
+      "API_BASE_URL": "https://develop-34r-seiryofes.seiryofes-2027.workers.dev",
+      "SCHOOL_GEOFENCE_RADIUS_METERS": "500",
+      "SCHOOL_LATITUDE": "35.67627",
+      "SCHOOL_LONGITUDE": "139.739724"
     }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "FILES_BUCKET",
-      "bucket_name": "34r-files-preview"
-    }
-  ],
-  "vars": {
-    "API_BASE_URL": "https://develop-34r-seiryofes.seiryofes-2027.workers.dev",
-    "SCHOOL_GEOFENCE_RADIUS_METERS": "500",
-    "SCHOOL_LATITUDE": "35.67627",
-    "SCHOOL_LONGITUDE": "139.739724"
   }
-}
 }

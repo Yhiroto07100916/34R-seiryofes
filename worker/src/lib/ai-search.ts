@@ -56,7 +56,7 @@ export interface AiSearchNamespace {
   create(options: Record<string, unknown>): Promise<AiSearchInstance>
 }
 
-const INSTANCE_ID = "38r-files-knowledge-base"
+const INSTANCE_ID = "34r-files-knowledge-base"
 const MAX_INDEXABLE_FILE_SIZE = 4 * 1024 * 1024
 
 function getIndexingErrorMessage(error: unknown): string {
