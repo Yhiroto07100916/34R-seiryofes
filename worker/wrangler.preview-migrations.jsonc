@@ -4,8 +4,8 @@
   "d1_databases": [
     {
       "binding": "PREVIEW_DB",
-      "database_name": "38r-festival-db-preview",
-      "database_id": "cdc80820-9c96-4e36-b050-ac0c3e98c4e8",
+      "database_name": "34r-festival-db-preview",
+      "database_id": "2dc3bcc3-c12a-4deb-876e-7d67709a010f",
       "migrations_dir": "../migrations"
     }
   ]
