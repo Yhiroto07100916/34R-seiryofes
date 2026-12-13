@@ -16,8 +16,5 @@
       "binding": "FILES_BUCKET",
       "bucket_name": "34r-seiryofes-test-files"
     }
-  ],
-  "ai": {
-    "binding": "AI"
-  }
+  ]
 }
