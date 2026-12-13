@@ -264,8 +264,9 @@ export const useApi = () => {
     }
 
     try {
+      const baseURL = config.public.apiBaseUrl || (import.meta.server ? useRequestURL().origin : '')
       return await $fetch<T>(path, {
-        baseURL: config.public.apiBaseUrl,
+        baseURL,
         credentials: 'include',
         ...options,
         headers,
