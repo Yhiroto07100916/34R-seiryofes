@@ -63,7 +63,7 @@
     "ai_search_namespaces": [
       {
         "binding": "AI_SEARCH",
-        "namespace": "34r-preview"
+        "namespace": "default"
       }
     ],
     "vars": {
