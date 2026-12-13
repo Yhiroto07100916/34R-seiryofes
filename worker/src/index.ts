@@ -278,14 +278,15 @@ function getCorsHeaders(request: Request): Headers {
   const origin = request.headers.get("Origin")
   const headers = new Headers()
 
-  const isLocalOrigin =
+  const isAllowedOrigin =
     origin === "http://localhost:3000" ||
     origin === "http://127.0.0.1:3000" ||
     origin === "http://localhost:3001" ||
     origin === "http://127.0.0.1:3001" ||
     origin === "https://34r-seiryofes.pages.dev" ||
     origin === "https://production.34r-seiryofes.pages.dev"
-  ) {
+
+  if (isAllowedOrigin) {
     headers.set("Access-Control-Allow-Origin", origin)
     headers.set("Access-Control-Allow-Credentials", "true")
     headers.set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
