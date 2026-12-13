@@ -14,6 +14,6 @@
     "db:migrate:local": "npm --prefix worker run db:migrate:local",
     "dev": "concurrently -k -n APP,API -c blue,green \"npm run dev:app\" \"npm run dev:worker\"",
     "dev:setup": "npm run setup:deps && npm run db:migrate:local && npm run dev",
-    "preview:worker": "npm ci --prefix worker && npm --prefix worker exec -- wrangler preview --config wrangler.jsonc"
+    "preview:worker": "npm ci --prefix worker && cd worker && npx wrangler preview --config wrangler.jsonc"
   }
 }
