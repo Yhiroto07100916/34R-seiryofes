@@ -24,6 +24,7 @@
       "binding": "DB",
       "database_name": "34r-festival-db",
       "database_id": "49ee6f06-6e8d-48a7-9746-43cb44cf0b3c",
+      "preview_database_id": "2dc3bcc3-c12a-4deb-876e-7d67709a010f",
       "migrations_dir": "../migrations"
     }
   ],
