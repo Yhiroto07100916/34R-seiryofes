@@ -2,7 +2,6 @@ type SessionEnv = Pick<Env, "DB">
 
 const SESSION_COOKIE_NAME = "session_id"
 const DEFAULT_SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000
-const PRODUCTION_COOKIE_DOMAIN = ".38r-seiryofes.com"
 
 export interface SessionUser {
   id: string
@@ -49,13 +48,7 @@ export function getSessionId(request: Request): string | null {
   return parseCookies(request)[SESSION_COOKIE_NAME] ?? null
 }
 
-export function getSessionCookieDomain(request: Request): string | undefined {
-  const hostname = new URL(request.url).hostname.toLowerCase()
-
-  if (hostname === "api.38r-seiryofes.com") {
-    return PRODUCTION_COOKIE_DOMAIN
-  }
-
+export function getSessionCookieDomain(_request: Request): string | undefined {
   return undefined
 }
 
