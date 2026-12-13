@@ -76,8 +76,8 @@ async function readSiteAccessSettings(env: Env): Promise<{
         : "現在メンテナンス中です。しばらくお待ちください。",
       requireLogin: settings.get("require_login") !== false,
       loginEnabled: settings.get("login_enabled") !== false,
-      siteName: typeof settings.get("site_name") === "string" ? settings.get("site_name") as string : "38R星陵祭準備サイト",
-      siteDescription: typeof settings.get("site_description") === "string" ? settings.get("site_description") as string : "38Rの星陵祭準備を管理するサイトです。",
+      siteName: typeof settings.get("site_name") === "string" ? settings.get("site_name") as string : "34R 星陵祭準備サイト",
+      siteDescription: typeof settings.get("site_description") === "string" ? settings.get("site_description") as string : "34Rの星陵祭準備を管理するサイトです。",
       appVersion: typeof settings.get("app_version") === "string" ? settings.get("app_version") as string : "v1.0.0",
       releaseNotes: typeof settings.get("release_notes") === "string" ? settings.get("release_notes") as string : "初期リリース",
       eventName: typeof settings.get("event_name") === "string" ? settings.get("event_name") as string : "星陵祭",
@@ -130,8 +130,8 @@ async function readSiteAccessSettings(env: Env): Promise<{
       maintenanceMessage: "現在メンテナンス中です。しばらくお待ちください。",
       requireLogin: true,
       loginEnabled: true,
-      siteName: "38R星陵祭準備サイト",
-      siteDescription: "38Rの星陵祭準備を管理するサイトです。",
+      siteName: "34R 星陵祭準備サイト",
+      siteDescription: "34Rの星陵祭準備を管理するサイトです。",
       appVersion: "v1.0.0",
       releaseNotes: "初期リリース",
       eventName: "星陵祭",
@@ -284,9 +284,8 @@ function getCorsHeaders(request: Request): Headers {
     origin === "http://localhost:3001" ||
     origin === "http://127.0.0.1:3001" ||
     origin === "https://5d3f213d.38r-seiryofes.pages.dev" ||
-    origin === "https://38r-seiryofes.pages.dev" ||
-    origin === "https://production.38r-seiryofes.pages.dev" ||
-    origin === "https://38r-seiryofes.com"
+    origin === "https://34r-seiryofes.pages.dev" ||
+    origin === "https://production.34r-seiryofes.pages.dev"
   ) {
     headers.set("Access-Control-Allow-Origin", origin)
     headers.set("Access-Control-Allow-Credentials", "true")
@@ -348,7 +347,7 @@ export default {
         request,
         Response.json({
           status: "ok",
-          service: "38r-seiryofes",
+          service: "34r-seiryofes",
         }),
       )
     }
