@@ -529,13 +529,15 @@
           />
 
 
-            label="説明"
-            placeholder="このロールの役割を入力"
-            variant="outlined"
-            rows="3"
-            auto-grow
-            :error-messages="formErrors.description"
-          />
+				<v-textarea
+				  v-model="form.description"
+				  label="説明"
+				  placeholder="このロールの役割を入力"
+				  variant="outlined"
+				  rows="3"
+				  auto-grow
+				  :error-messages="formErrors.description"
+				/>
         </v-card-text>
 
         <v-card-actions class="px-6 pb-6">
