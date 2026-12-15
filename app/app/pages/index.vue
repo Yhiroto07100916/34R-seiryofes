@@ -321,8 +321,8 @@ onMounted(() => {
   height: clamp(18px, 5.5vh, 31px);
   flex: 0 0 auto;
   border-radius: 6px;
-  background: linear-gradient(145deg, #d8b779, #f1d9a4 48%, #a77d42);
-  box-shadow: inset 0 1px 3px rgba(255,255,255,.45), 0 1px 5px rgba(0,0,0,.65);
+  background: linear-gradient(145deg, #777 0%, #e8e8e8 48%, #555 100%);
+  box-shadow: inset 0 1px 3px rgba(255,255,255,.65), 0 1px 5px rgba(0,0,0,.65);
 }
 .film-frames {
   display: grid;
@@ -341,23 +341,23 @@ onMounted(() => {
   justify-content: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.95) 0%, rgba(255,249,226,.92) 48%, rgba(213,180,119,.72) 100%),
-    #ead8b4;
-  box-shadow: inset 0 0 34px rgba(126,85,36,.22);
+    radial-gradient(ellipse at 50% 45%, #fff 0%, #e8e8e8 48%, #aaa 100%),
+    #d0d0d0;
+  box-shadow: inset 0 0 34px rgba(0,0,0,.18);
 }
 .film-cell::after {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(125,91,48,.16);
+  border: 1px solid rgba(0,0,0,.16);
   content: "";
   pointer-events: none;
 }
 .film-cell-top, .film-cell-bottom {
   background:
-    radial-gradient(ellipse at 50% 40%, #fff8df 0%, #f3e2bd 65%, #c9a56e 100%);
+    radial-gradient(ellipse at 50% 40%, #fff 0%, #ddd 65%, #999 100%);
 }
 .film-cell-label {
-  color: rgba(81,62,39,.55);
+  color: rgba(35,35,35,.58);
   font-family: Georgia, serif;
   font-size: clamp(8px, 1vw, 12px);
   font-style: italic;
@@ -375,14 +375,14 @@ onMounted(() => {
 }
 .hero-overline, .hero-caption, .hero-present {
   margin: 0;
-  color: #86683e;
+  color: #555;
   font-family: Georgia, serif;
   font-size: 10px;
   letter-spacing: .22em;
 }
 .hero-present {
   margin-top: 28px;
-  color: rgba(67,52,34,.7);
+  color: rgba(35,35,35,.72);
   font-size: 11px;
 }
 .hero h1 {
@@ -400,7 +400,7 @@ onMounted(() => {
   align-items: center;
   gap: 13px;
   width: min(260px, 70%);
-  color: #987447;
+  color: #555;
   font-family: Georgia, serif;
   font-size: 12px;
 }
@@ -408,7 +408,7 @@ onMounted(() => {
   content: "";
   height: 1px;
   flex: 1;
-  background: #b18a53;
+  background: #777;
 }
 .hero-caption { margin-top: 23px; font-size: 9px; }
 
