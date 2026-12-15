@@ -266,7 +266,10 @@ onMounted(() => {
 }
 
 .hero {
-  padding: 22px clamp(18px, 5vw, 72px) 0;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  padding: 0;
   background: var(--ink);
   color: var(--paper);
 }
@@ -274,11 +277,12 @@ onMounted(() => {
 .hero-frame {
   position: relative;
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr) 46px;
-  min-height: 430px;
-  max-width: 1320px;
-  margin: 0 auto;
-  border: 1px solid rgba(197, 165, 109, .55);
+  flex: 1 0 auto;
+  grid-template-columns: clamp(34px, 6vw, 76px) minmax(0, 1fr) clamp(34px, 6vw, 76px);
+  min-height: calc(100svh - 48px);
+  width: 100%;
+  margin: 0;
+  border: 0;
   background:
     radial-gradient(ellipse at 50% 48%, rgba(129, 61, 72, .55), transparent 58%),
     linear-gradient(145deg, #292426, #171719 70%);
@@ -289,7 +293,7 @@ onMounted(() => {
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
-  padding: 22px 0;
+  padding: 28px 0;
   border-right: 1px solid rgba(197, 165, 109, .45);
 }
 .hero-film.film-right {
@@ -297,8 +301,8 @@ onMounted(() => {
   border-left: 1px solid rgba(197, 165, 109, .45);
 }
 .hero-film span {
-  width: 15px;
-  height: 24px;
+  width: clamp(13px, 1.5vw, 19px);
+  height: clamp(22px, 3vh, 30px);
   border: 1px solid rgba(197, 165, 109, .5);
   border-radius: 2px;
 }
@@ -352,9 +356,9 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 15px 2px 17px;
+  width: 100%;
+  margin: 0;
+  padding: 14px clamp(18px, 4vw, 54px) 17px;
   color: rgba(244, 235, 221, .55);
   font-family: Georgia, serif;
   font-size: 9px;
@@ -506,10 +510,10 @@ onMounted(() => {
 }
 .home-footer p { margin: 0 0 0 auto; }
 @media (max-width: 640px) {
-  .hero { padding: 12px 12px 0; }
-  .hero-frame { grid-template-columns: 25px minmax(0,1fr) 25px; min-height: 330px; }
-  .hero-film { padding: 15px 0; }
-  .hero-film span { width: 10px; height: 18px; }
+  .hero { min-height: 100svh; padding: 0; }
+  .hero-frame { grid-template-columns: 28px minmax(0,1fr) 28px; min-height: calc(100svh - 42px); }
+  .hero-film { padding: 18px 0; }
+  .hero-film span { width: 11px; height: 19px; }
   .hero-content { padding: 30px 12px; }
   .hero-overline { font-size: 7px; letter-spacing: .12em; }
   .hero-present { margin-top: 26px; font-size: 9px; }
