@@ -37,7 +37,7 @@
           class="mt-2"
         />
 
-        <TaskLinksEditor
+        <TasksTaskLinksEditor
           v-model="form.links"
           add-label="リンクを追加"
           help-text="タイトルにURLを設定します。最大20件まで登録できます。"
@@ -206,7 +206,6 @@
 import { jstDateKey, jstDateTimeLocalToIso } from '~/utils/jst'
 import { onMounted, ref } from 'vue'
 import BackButton from '~/components/layout/BackButton.vue'
-import TaskLinksEditor from '~/components/tasks/TaskLinksEditor.vue'
 import { useSnackbar } from '~/composables/useSnackbar'
 import { useAuthStore } from '~/stores/auth'
 import {
