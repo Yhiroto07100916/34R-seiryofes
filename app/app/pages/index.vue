@@ -32,6 +32,9 @@
       </div>
     </section>
 
+    <div ref="storyWorld" class="story-world">
+      <HomeFilmLayer />
+      <div class="home-content">
     <section class="content-section news-section">
       <div class="section-heading">
         <div>
@@ -131,11 +134,15 @@
       </div>
       <p>OUR STORY, OUR FESTIVAL.</p>
     </footer>
+      </div>
+    </div>
   </main>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import HomeFilmLayer from '~/components/home/HomeFilmLayer.vue'
+import { useHomeScrollColor } from '~/composables/useHomeScrollColor'
 import type { CalendarEvent, News, Task } from '~/composables/useApi'
 import { useApi } from '~/composables/useApi'
 import { useAuthStore } from '~/stores/auth'
@@ -146,6 +153,8 @@ definePageMeta({
 })
 
 const siteStatus = useSiteStatus()
+const storyWorld = ref<HTMLElement | null>(null)
+useHomeScrollColor(storyWorld)
 const auth = useAuthStore()
 const { getNews, getCalendarEvents, getTasks } = useApi()
 
@@ -258,17 +267,31 @@ onMounted(() => {
 <style scoped>
 .home-page {
   --ink: #171719;
-  --paper: #f4ebdd;
+  --paper: #ffffff;
   --red: #813d48;
   --gold: #c5a56d;
   --blue: #7295a0;
   --muted: #857c70;
   --line: rgba(23, 23, 25, .17);
   min-height: 100%;
-  overflow: hidden;
-  background: var(--paper);
+  overflow-x: clip;
+  background: #ffffff;
   color: var(--ink);
   font-family: "Noto Sans JP", sans-serif;
+}
+
+.story-world {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #fff;
+  --color-progress: 0;
+}
+.home-content {
+  position: relative;
+  z-index: 1;
+  filter: grayscale(calc(1 - var(--color-progress)));
+  will-change: filter;
 }
 
 .hero {
@@ -539,8 +562,9 @@ onMounted(() => {
   align-items: center;
   gap: 20px;
   padding: 35px clamp(24px, 7vw, 90px);
-  background: var(--ink);
-  color: var(--paper);
+  background: #fff;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
 }
 .footer-mark {
   color: var(--gold);
@@ -551,7 +575,7 @@ onMounted(() => {
 .footer-copy { display: flex; flex-direction: column; gap: 4px; }
 .footer-copy strong { font-family: "Yu Mincho", serif; font-size: 13px; font-weight: 500; }
 .footer-copy span, .home-footer p {
-  color: rgba(244,235,221,.5);
+  color: rgba(23,23,25,.5);
   font-family: Georgia, serif;
   font-size: 8px;
   letter-spacing: .14em;
