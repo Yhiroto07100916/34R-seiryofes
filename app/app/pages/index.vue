@@ -1,7 +1,7 @@
 <template>
   <main class="home-page">
     <section class="hero">
-      <div class="hero-frame">
+      <div class="hero-frame is-playing">
         <div class="hero-film film-left" aria-hidden="true">
           <span v-for="n in 9" :key="`left-${n}`" />
         </div>
@@ -289,6 +289,24 @@ onMounted(() => {
   background: #080808;
 }
 
+/* The film advances through the projector gate, then settles on the title frame. */
+.hero-frame.is-playing .film-frames {
+  animation: film-advance 1.9s cubic-bezier(.2,.72,.22,1) both;
+  transform-origin: center;
+}
+.hero-frame.is-playing .film-cell {
+  animation: film-flicker 1.9s steps(1, end) both;
+}
+.hero-frame.is-playing .hero-content {
+  animation: title-reveal 1.15s ease-out .85s both;
+}
+.hero-frame.is-playing .hero-film span {
+  animation: sprocket-flash .16s steps(2, end) 5 both;
+}
+.hero-frame.is-playing .hero-film span:nth-child(2n) { animation-delay: .08s; }
+.hero-frame.is-playing .hero-film span:nth-child(3n) { animation-delay: .16s; }
+
+
 .hero-film {
   display: flex;
   flex-direction: column;
@@ -539,6 +557,36 @@ onMounted(() => {
   letter-spacing: .14em;
 }
 .home-footer p { margin: 0 0 0 auto; }
+
+@keyframes film-advance {
+  0% { transform: translateY(-24%); filter: brightness(.35) blur(1px); }
+  42% { transform: translateY(9%); filter: brightness(1.3) blur(0); }
+  58% { transform: translateY(-4%); filter: brightness(.75); }
+  72% { transform: translateY(2%); filter: brightness(1.12); }
+  86% { transform: translateY(-1%); filter: brightness(.95); }
+  100% { transform: translateY(0); filter: brightness(1); }
+}
+@keyframes film-flicker {
+  0%, 38%, 52%, 68%, 82% { opacity: .72; }
+  12%, 44%, 60%, 76%, 92%, 100% { opacity: 1; }
+}
+@keyframes title-reveal {
+  0% { opacity: 0; transform: scale(1.035); filter: blur(5px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes sprocket-flash {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame.is-playing .film-frames,
+  .hero-frame.is-playing .film-cell,
+  .hero-frame.is-playing .hero-content,
+  .hero-frame.is-playing .hero-film span {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 640px) {
   .hero { min-height: 100svh; height: 100svh; }
   .hero-frame { grid-template-columns: 42px minmax(0,1fr) 42px; }
