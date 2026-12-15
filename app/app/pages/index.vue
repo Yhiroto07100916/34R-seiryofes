@@ -151,7 +151,7 @@ const calendarLoading = ref(false)
 const tasksLoading = ref(false)
 
 const canViewNews = computed(() => auth.hasPermission('news.view'))
-const canViewCalendar = computed(() => auth.hasPermission('calendar.view'))
+const canViewCalendar = computed(() => auth.hasPermission('schedule.view'))
 const canViewTasks = computed(() => auth.hasPermission('tasks.view'))
 
 const now = ref(new Date())
