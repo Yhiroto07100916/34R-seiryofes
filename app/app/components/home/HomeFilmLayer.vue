@@ -55,13 +55,10 @@
   stroke-linejoin: round;
 }
 .film-frame-area {
-  fill: url(#film-frame-real);
-  stroke: #090909;
-  stroke-width: 5;
-  stroke-dasharray: 1 0;
-  paint-order: stroke;
-  transform: scale(.76);
-  transform-origin: center;
+  fill: none;
+  stroke: url(#film-frame-real);
+  stroke-width: 78;
+  stroke-linejoin: round;
   opacity: .98;
 }
 .frame-divider {
