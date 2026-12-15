@@ -3,26 +3,32 @@
     <section class="hero">
       <div class="hero-frame">
         <div class="hero-film film-left" aria-hidden="true">
-          <span v-for="n in 7" :key="`left-${n}`" />
+          <span v-for="n in 9" :key="`left-${n}`" />
+        </div>
+
+        <div class="film-frames">
+          <div class="film-cell film-cell-top" aria-hidden="true">
+            <span class="film-cell-label">34R CLASS PRODUCTION</span>
+          </div>
+
+          <div class="film-cell film-cell-main">
+            <div class="hero-content">
+              <p class="hero-overline">SEIRYO FESTIVAL {{ siteStatus?.event_year || 2027 }}</p>
+              <p class="hero-present">A STORY MADE BY 34R</p>
+              <h1>今夜、<br class="mobile-break">ロマンス劇場で</h1>
+              <div class="hero-rule"><span>34</span><span>R</span></div>
+              <p class="hero-caption">ONE CLASS, ONE STORY.</p>
+            </div>
+          </div>
+
+          <div class="film-cell film-cell-bottom" aria-hidden="true">
+            <span class="film-cell-label">OUR STORY, OUR FESTIVAL.</span>
+          </div>
         </div>
 
         <div class="hero-film film-right" aria-hidden="true">
-          <span v-for="n in 7" :key="`right-${n}`" />
+          <span v-for="n in 9" :key="`right-${n}`" />
         </div>
-
-        <div class="hero-content">
-          <p class="hero-overline">34R CLASS PRODUCTION · SEIRYO FESTIVAL 2027</p>
-          <p class="hero-present">A STORY MADE BY 34R</p>
-          <h1>今夜、<br class="mobile-break">ロマンス劇場で</h1>
-          <div class="hero-rule"><span>34</span><span>R</span></div>
-          <p class="hero-caption">ONE CLASS, ONE STORY.</p>
-        </div>
-      </div>
-
-      <div class="hero-bottom">
-        <span>{{ siteStatus?.event_year || 2027 }} SEIRYO FESTIVAL</span>
-        <span class="hero-bottom-center">34R OFFICIAL PREPARATION SITE</span>
-        <span>EST. 2027</span>
       </div>
     </section>
 
@@ -266,26 +272,21 @@ onMounted(() => {
 }
 
 .hero {
-  display: flex;
   min-height: 100svh;
-  flex-direction: column;
+  height: 100svh;
+  overflow: hidden;
   padding: 0;
-  background: var(--ink);
-  color: var(--paper);
+  background: #080808;
+  color: var(--ink);
 }
 
 .hero-frame {
-  position: relative;
   display: grid;
-  flex: 1 0 auto;
-  grid-template-columns: clamp(34px, 6vw, 76px) minmax(0, 1fr) clamp(34px, 6vw, 76px);
-  min-height: calc(100svh - 48px);
+  grid-template-columns: clamp(42px, 8vw, 92px) minmax(0, 1fr) clamp(42px, 8vw, 92px);
   width: 100%;
-  margin: 0;
-  border: 0;
-  background:
-    radial-gradient(ellipse at 50% 48%, rgba(129, 61, 72, .55), transparent 58%),
-    linear-gradient(145deg, #292426, #171719 70%);
+  height: 100%;
+  min-height: 0;
+  background: #080808;
 }
 
 .hero-film {
@@ -293,42 +294,82 @@ onMounted(() => {
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
-  padding: 28px 0;
-  border-right: 1px solid rgba(197, 165, 109, .45);
-}
-.hero-film.film-right {
-  border-right: 0;
-  border-left: 1px solid rgba(197, 165, 109, .45);
+  padding: 18px 0;
+  background: #080808;
 }
 .hero-film span {
-  width: clamp(13px, 1.5vw, 19px);
-  height: clamp(22px, 3vh, 30px);
-  border: 1px solid rgba(197, 165, 109, .5);
-  border-radius: 2px;
+  display: block;
+  width: clamp(20px, 4vw, 38px);
+  height: clamp(18px, 5.5vh, 31px);
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #d8b779, #f1d9a4 48%, #a77d42);
+  box-shadow: inset 0 1px 3px rgba(255,255,255,.45), 0 1px 5px rgba(0,0,0,.65);
+}
+.film-frames {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: 1fr 2fr 1fr;
+  gap: clamp(7px, 1.5vh, 15px);
+  padding: 0;
+  background: #080808;
+}
+.film-cell {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.95) 0%, rgba(255,249,226,.92) 48%, rgba(213,180,119,.72) 100%),
+    #ead8b4;
+  box-shadow: inset 0 0 34px rgba(126,85,36,.22);
+}
+.film-cell::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(125,91,48,.16);
+  content: "";
+  pointer-events: none;
+}
+.film-cell-top, .film-cell-bottom {
+  background:
+    radial-gradient(ellipse at 50% 40%, #fff8df 0%, #f3e2bd 65%, #c9a56e 100%);
+}
+.film-cell-label {
+  color: rgba(81,62,39,.55);
+  font-family: Georgia, serif;
+  font-size: clamp(8px, 1vw, 12px);
+  font-style: italic;
+  letter-spacing: .12em;
 }
 .hero-content {
+  z-index: 1;
   display: flex;
+  width: 100%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 22px;
+  padding: 28px 18px;
   text-align: center;
 }
 .hero-overline, .hero-caption, .hero-present {
   margin: 0;
-  color: var(--gold);
+  color: #86683e;
   font-family: Georgia, serif;
   font-size: 10px;
   letter-spacing: .22em;
 }
 .hero-present {
-  margin-top: 35px;
-  color: rgba(244, 235, 221, .7);
+  margin-top: 28px;
+  color: rgba(67,52,34,.7);
   font-size: 11px;
 }
 .hero h1 {
-  margin: 24px 0 26px;
-  color: var(--paper);
+  margin: 22px 0 24px;
+  color: #29211a;
   font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
   font-size: clamp(34px, 6.2vw, 76px);
   font-weight: 500;
@@ -341,7 +382,7 @@ onMounted(() => {
   align-items: center;
   gap: 13px;
   width: min(260px, 70%);
-  color: var(--gold);
+  color: #987447;
   font-family: Georgia, serif;
   font-size: 12px;
 }
@@ -349,21 +390,10 @@ onMounted(() => {
   content: "";
   height: 1px;
   flex: 1;
-  background: var(--gold);
+  background: #b18a53;
 }
-.hero-caption { margin-top: 25px; font-size: 9px; }
-.hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  margin: 0;
-  padding: 14px clamp(18px, 4vw, 54px) 17px;
-  color: rgba(244, 235, 221, .55);
-  font-family: Georgia, serif;
-  font-size: 9px;
-  letter-spacing: .15em;
-}
+.hero-caption { margin-top: 23px; font-size: 9px; }
+
 .content-section {
   width: min(100% - 48px, 1080px);
   margin: 0 auto;
@@ -510,17 +540,18 @@ onMounted(() => {
 }
 .home-footer p { margin: 0 0 0 auto; }
 @media (max-width: 640px) {
-  .hero { min-height: 100svh; padding: 0; }
-  .hero-frame { grid-template-columns: 28px minmax(0,1fr) 28px; min-height: calc(100svh - 42px); }
-  .hero-film { padding: 18px 0; }
-  .hero-film span { width: 11px; height: 19px; }
-  .hero-content { padding: 30px 12px; }
-  .hero-overline { font-size: 7px; letter-spacing: .12em; }
-  .hero-present { margin-top: 26px; font-size: 9px; }
-  .hero h1 { margin: 22px 0; font-size: clamp(28px, 8vw, 42px); letter-spacing: .04em; }
+  .hero { min-height: 100svh; height: 100svh; }
+  .hero-frame { grid-template-columns: 42px minmax(0,1fr) 42px; }
+  .hero-film { padding: 14px 0; }
+  .hero-film span { width: 23px; height: 19px; border-radius: 5px; }
+  .film-frames { gap: 7px; }
+  .hero-content { padding: 20px 9px; }
+  .hero-overline { font-size: 7px; letter-spacing: .1em; }
+  .hero-present { margin-top: 19px; font-size: 8px; }
+  .hero h1 { margin: 18px 0; font-size: clamp(25px, 7.5vw, 42px); letter-spacing: .03em; }
   .mobile-break { display: initial; }
-  .hero-bottom { font-size: 7px; letter-spacing: .08em; }
-  .hero-bottom-center { display: none; }
+  .hero-caption { margin-top: 17px; font-size: 8px; }
+  .film-cell-label { font-size: 7px; letter-spacing: .06em; }
   .content-section { width: calc(100% - 36px); padding-top: 58px; }
   .news-item { grid-template-columns: 48px minmax(0,1fr) 15px; gap: 9px; padding: 17px 2px; }
   .news-main { align-items: flex-start; flex-direction: column; gap: 6px; }
