@@ -43,7 +43,7 @@
               </v-card-title>
 
               <v-card-subtitle>
-                38Rメンバーの登録・編集・削除
+                34Rメンバーの登録・編集・削除
               </v-card-subtitle>
             </v-card-item>
 
@@ -154,7 +154,7 @@
               </v-card-title>
 
               <v-card-subtitle>
-                38Rメンバーへのお知らせを管理
+                34Rメンバーへのお知らせを管理
               </v-card-subtitle>
             </v-card-item>
 
@@ -339,7 +339,7 @@
               </v-card-title>
 
               <v-card-subtitle>
-                38Rサイト全体の設定を管理
+                34Rサイト全体の設定を管理
               </v-card-subtitle>
             </v-card-item>
 

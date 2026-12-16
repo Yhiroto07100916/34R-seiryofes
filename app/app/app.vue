@@ -29,9 +29,9 @@ watch(
 )
 
 useHead(() => {
-  const siteName = siteStatus.value?.site_name || "38R 星陵祭準備サイト"
+  const siteName = siteStatus.value?.site_name || "34R 星陵祭準備サイト"
   const siteDescription =
-    siteStatus.value?.site_description || "38Rの星陵祭準備を管理するサイトです。"
+    siteStatus.value?.site_description || "34Rの星陵祭準備を管理するサイトです。"
 
   return {
     title: siteName,
