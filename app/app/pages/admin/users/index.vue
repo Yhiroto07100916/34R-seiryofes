@@ -14,7 +14,7 @@
         </h1>
 
         <p class="page-description">
-          38Rメンバーの登録・編集・削除を行います。
+          34Rメンバーの登録・編集・削除を行います。
         </p>
       </div>
 
@@ -141,7 +141,7 @@
         </div>
 
         <div class="text-body-2 text-medium-emphasis mt-1">
-          「メンバーを追加」から38Rメンバーを登録してください。
+          「メンバーを追加」から34Rメンバーを登録してください。
         </div>
       </div>
     </v-card>

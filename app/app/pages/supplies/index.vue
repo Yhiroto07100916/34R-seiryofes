@@ -369,7 +369,7 @@
           <v-text-field
             v-model="form.storage_location"
             label="保管場所"
-            placeholder="例：38R教室、倉庫A"
+            placeholder="例：34R教室、倉庫A"
             variant="outlined"
             class="mb-2"
           />

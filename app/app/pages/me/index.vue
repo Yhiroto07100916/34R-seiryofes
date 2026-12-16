@@ -69,7 +69,7 @@
 
             <div class="profile-row">
               <span class="profile-label">クラス</span>
-              <span>38R</span>
+              <span>34R</span>
             </div>
 
             <div class="profile-row">
@@ -513,7 +513,7 @@
               density="comfortable"
               class="mb-4"
             >
-              スマートフォンの設定で38Rサイトの通知を許可してから、もう一度お試しください。
+              スマートフォンの設定で34Rサイトの通知を許可してから、もう一度お試しください。
             </v-alert>
 
             <v-btn

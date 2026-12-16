@@ -1514,7 +1514,7 @@ const printAccountingReport = () => {
     <html lang="ja">
       <head>
         <meta charset="UTF-8" />
-        <title>38R 会計報告書</title>
+        <title>34R 会計報告書</title>
         <style>
           @page {
             size: A4 portrait;
@@ -1673,7 +1673,7 @@ const printAccountingReport = () => {
         <main class="report">
           <header class="header">
             <div>
-              <h1>38R 会計報告書</h1>
+              <h1>34R 会計報告書</h1>
               <div class="subtitle">
                 集計期間：${periodLabel}
               </div>
@@ -1785,7 +1785,7 @@ const printAccountingReport = () => {
           </section>
 
           <div class="footer">
-            38R 星陵祭準備サイト　会計報告書
+            34R 星陵祭準備サイト　会計報告書
           </div>
         </main>
       </body>
@@ -2064,7 +2064,7 @@ const exportReceiptsCsv = () => {
   const date = jstDateKey(new Date())
 
   downloadCsv(
-    `38R会計_購入記録_${date}.csv`,
+    `34R会計_購入記録_${date}.csv`,
     rows,
   )
 }
@@ -2512,7 +2512,7 @@ const saveBudgetSources = async () => {
         {
           method: 'POST',
           body: {
-            name: '38R 星陵祭予算',
+            name: '34R 星陵祭予算',
           },
         },
       )
@@ -2602,7 +2602,7 @@ const saveBudget = async () => {
           {
             method: 'POST',
             body: {
-              name: '38R 星陵祭予算',
+              name: '34R 星陵祭予算',
               amount: budgetAmount,
             },
           },

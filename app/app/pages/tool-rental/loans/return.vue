@@ -110,7 +110,7 @@ const savingId = ref<number | null>(null)
 const dialog = ref(false)
 const selectedLoan = ref<CurrentLoanItem | null>(null)
 const currentUserName = computed(() => auth.user?.nickname?.trim() || auth.user?.name?.trim() || '')
-const returner = reactive({ class_name: '38R', name: currentUserName.value })
+const returner = reactive({ class_name: '34R', name: currentUserName.value })
 watch(currentUserName, value => {
   if (!returner.name.trim() && value) returner.name = value
 })
@@ -151,7 +151,7 @@ const loadLoans = async () => {
 
 const openReturn = (loan: CurrentLoanItem) => {
   selectedLoan.value = loan
-  returner.class_name = '38R'
+  returner.class_name = '34R'
   returner.name = currentUserName.value
   dialog.value = true
 }

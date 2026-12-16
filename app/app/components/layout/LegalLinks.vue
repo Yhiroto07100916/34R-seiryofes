@@ -4,7 +4,7 @@ const siteStatus = useSiteStatus()
 
 <template>
   <footer class="legal-links">
-    <p>© {{ new Date().getFullYear() }} 38R Tokyo Metropolitan Hibiya High School</p>
+    <p>© {{ new Date().getFullYear() }} 34R Tokyo Metropolitan Hibiya High School</p>
     <span v-if="siteStatus?.app_version">{{ siteStatus.app_version }}</span>
   </footer>
 </template>

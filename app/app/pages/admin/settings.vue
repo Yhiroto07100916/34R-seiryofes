@@ -631,7 +631,7 @@ onBeforeUnmount(() => {
       <div class="page-eyebrow">SYSTEM CONFIGURATION</div>
       <h1 class="page-title">サイト設定</h1>
       <p class="page-description">
-        38Rサイト全体の基本情報と運用設定を管理します。
+        34Rサイト全体の基本情報と運用設定を管理します。
       </p>
     </div>
 
