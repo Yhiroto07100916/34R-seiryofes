@@ -13,9 +13,9 @@ interface PagesFunctionContext {
 
 const FALLBACK_MANIFEST = {
   id: "/",
-  name: "38R 星陵祭準備サイト",
-  short_name: "38R準備",
-  description: "38Rの星陵祭準備を管理するサイトです。",
+  name: "34R 星陵祭準備サイト",
+  short_name: "34R準備",
+  description: "34Rの星陵祭準備を管理するサイトです。",
   lang: "ja",
   start_url: "/",
   scope: "/",

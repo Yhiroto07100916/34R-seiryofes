@@ -45,7 +45,7 @@
                   <div v-else class="text-body-2 text-medium-emphasis">個体情報がありません。</div>
                   <v-divider class="my-3" />
                   <div v-if="canManage" class="d-flex ga-2 align-start">
-                    <v-text-field v-model="newNumbers[tool.id]" label="管理番号を追加" placeholder="例：38R-001" density="compact" hide-details />
+                    <v-text-field v-model="newNumbers[tool.id]" label="管理番号を追加" placeholder="例：34R-001" density="compact" hide-details />
                     <v-btn color="primary" :loading="addingToolId === tool.id" :disabled="!newNumbers[tool.id]?.trim()" @click="addItem(tool)">追加</v-btn>
                   </div>
                 </v-expansion-panel-text>
@@ -71,7 +71,7 @@
           <v-textarea v-model="form.description" label="説明" rows="2" />
           <v-divider class="my-3" />
           <div class="text-subtitle-2 mb-2">個体の管理番号</div>
-          <v-textarea v-if="!editingTool" v-model="form.managementNumbers" label="管理番号（1行に1つ）" placeholder="38R-001&#10;38R-002" rows="4" hint="工具1個につき管理番号を1つ登録します。" persistent-hint />
+          <v-textarea v-if="!editingTool" v-model="form.managementNumbers" label="管理番号（1行に1つ）" placeholder="34R-001&#10;34R-002" rows="4" hint="工具1個につき管理番号を1つ登録します。" persistent-hint />
         </v-card-text>
         <v-card-actions>
           <v-spacer />

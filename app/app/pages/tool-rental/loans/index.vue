@@ -72,7 +72,7 @@ const snackbarText = ref('')
 const snackbarColor = ref('success')
 
 const currentUserName = computed(() => auth.user?.nickname?.trim() || auth.user?.name?.trim() || '')
-const form = reactive({ class_name: '38R', name: currentUserName.value, time_limit_minutes: null as number | null | '' })
+const form = reactive({ class_name: '34R', name: currentUserName.value, time_limit_minutes: null as number | null | '' })
 watch(currentUserName, value => {
   if (!form.name.trim() && value) form.name = value
 })
@@ -125,7 +125,7 @@ const loadItems = async () => {
 }
 
 const resetForm = () => {
-  form.class_name = '38R'
+  form.class_name = '34R'
   form.name = currentUserName.value
   form.time_limit_minutes = null
   selectedToolId.value = null

@@ -121,7 +121,7 @@
           <v-text-field
             v-model="newScript.title"
             label="台本タイトル"
-            placeholder="例：38Rクラス劇"
+            placeholder="例：34Rクラス劇"
             variant="outlined"
             autofocus
             class="mb-3"

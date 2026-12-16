@@ -70,7 +70,7 @@ definePageMeta({
 const implementedFeatures = [
   {
     title: 'タスク管理',
-    description: '38Rの星陵祭準備タスクを管理',
+    description: '34Rの星陵祭準備タスクを管理',
     icon: 'mdi-checkbox-marked-circle-outline',
     to: '/tasks/class-representative',
   },
@@ -82,7 +82,7 @@ const implementedFeatures = [
   },
   {
     title: 'NEWS',
-    description: '38Rに関するお知らせを確認',
+    description: '34Rに関するお知らせを確認',
     icon: 'mdi-bullhorn-outline',
     to: '/news',
   },
@@ -106,7 +106,7 @@ const implementedFeatures = [
   },
   {
     title: '会計',
-    description: '38Rの予算・支出などを管理',
+    description: '34Rの予算・支出などを管理',
     icon: 'mdi-cash-multiple',
     to: '/accounting',
   },

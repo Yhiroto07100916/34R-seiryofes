@@ -18,9 +18,9 @@
           class="site-branding-logo mb-2"
           cover
         />
-        <div class="site-branding-name">{{ siteStatus?.site_name || "38R 星陵祭準備サイト" }}</div>
+        <div class="site-branding-name">{{ siteStatus?.site_name || "34R 星陵祭準備サイト" }}</div>
         <div class="site-branding-event">
-          {{ siteStatus ? `${siteStatus.event_year}年度 ${siteStatus.event_name}` : "38R 準備サイト" }}
+          {{ siteStatus ? `${siteStatus.event_year}年度 ${siteStatus.event_name}` : "34R 準備サイト" }}
         </div>
       </header>-->
 
